@@ -22,7 +22,7 @@ echo ""
 # Step 3: Start backend
 echo "🚀 Step 3: Starting backend server..."
 cd ../backend
-mvn spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=dev"
+./mvnw spring-boot:run -Dspring-boot.run.arguments="--spring.profiles.active=dev"
 echo ""
 echo "✅ Backend running on http://localhost:8085"
 echo ""

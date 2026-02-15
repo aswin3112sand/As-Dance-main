@@ -13,11 +13,11 @@ call npm run build:backend
 echo.
 echo [3/4] Building backend...
 cd ..\backend
-call mvn clean package -DskipTests
+call mvnw.cmd clean package -DskipTests
 
 echo.
 echo [4/4] Starting application...
-call mvn spring-boot:run
+call mvnw.cmd spring-boot:run
 
 echo.
 echo Real-time application is running at http://localhost:8085

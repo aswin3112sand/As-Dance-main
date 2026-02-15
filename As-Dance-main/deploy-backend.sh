@@ -20,7 +20,7 @@ echo ""
 # Step 1: Build backend
 echo "📦 Building backend..."
 cd backend
-mvn clean package -DskipTests
+./mvnw clean package -DskipTests
 cd ..
 
 # Step 2: Upload JAR

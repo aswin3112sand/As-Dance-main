@@ -27,6 +27,6 @@ echo [3/3] Starting Spring Boot Backend on http://localhost:8085
 echo.
 cd backend
 set SPRING_PROFILES_ACTIVE=dev
-mvn spring-boot:run
+call mvnw.cmd spring-boot:run
 
 pause

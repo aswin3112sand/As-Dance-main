@@ -1,2 +1,1 @@
-
-call mvn clean package -DskipTests > build_out.txt 2>&1
+call mvnw.cmd clean package -DskipTests > build_out.txt 2>&1

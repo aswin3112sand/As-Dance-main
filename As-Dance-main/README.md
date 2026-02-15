@@ -9,9 +9,15 @@
 1) Start backend (already includes built frontend):
 ```bash
 cd backend
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 Open: http://localhost:8085
+
+On Windows, use:
+```bat
+cd backend
+mvnw.cmd spring-boot:run
+```
 
 > Note: The backend serves the frontend from `backend/src/main/resources/static/`.
 
@@ -32,7 +38,7 @@ npm run images:webp
 Dev mode uses the `dev` Spring profile by default (DevTools + no-cache).
 To run explicitly:
 ```bash
-SPRING_PROFILES_ACTIVE=dev mvn spring-boot:run
+SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
 ```
 
 Then run backend again.
@@ -51,7 +57,7 @@ npm run test:run
 ### Backend
 ```bash
 cd backend
-mvn test
+./mvnw test
 ```
 
 ## Login/Payment Flow

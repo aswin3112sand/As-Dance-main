@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AS Dance Backend (Spring Boot via Maven Wrapper)",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path '${workspaceFolder}/As-Dance-main/backend/mvnw.cmd') { Set-Location '${workspaceFolder}/As-Dance-main/backend' } elseif (Test-Path '${workspaceFolder}/backend/mvnw.cmd') { Set-Location '${workspaceFolder}/backend' } else { throw 'backend/mvnw.cmd not found. Open the repository root folder.' }; ./mvnw.cmd spring-boot:run\""
+    }
+  ]
+}

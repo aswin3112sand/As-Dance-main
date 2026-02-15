@@ -60,12 +60,33 @@ function RevealObserver() {
   return null;
 }
 
+function AnalyticsTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+
+    const pagePath = `${location.pathname}${location.search || ""}${location.hash || ""}`;
+    if (window.__asDanceLastTrackedPage === pagePath) return;
+    window.__asDanceLastTrackedPage = pagePath;
+
+    window.gtag("event", "page_view", {
+      page_path: pagePath,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
+  }, [location.pathname, location.search, location.hash]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <RevealObserver />
+        <AnalyticsTracker />
         <main id="main-content" role="main" tabIndex="-1">
           <Suspense fallback={<Loading />}>
             <Routes>

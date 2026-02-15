@@ -27,7 +27,7 @@ npm run build:backend
 
 # Start backend
 cd ../backend
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 
 # Open browser
 http://localhost:8085

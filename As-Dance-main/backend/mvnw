@@ -1,0 +1,44 @@
+#!/bin/sh
+set -e
+
+MVNW_PROJECTBASEDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+WRAPPER_DIR="$MVNW_PROJECTBASEDIR/.mvn/wrapper"
+WRAPPER_PROPERTIES="$WRAPPER_DIR/maven-wrapper.properties"
+WRAPPER_JAR="$WRAPPER_DIR/maven-wrapper.jar"
+
+if [ ! -f "$WRAPPER_PROPERTIES" ]; then
+  echo "ERROR: Maven wrapper properties file not found: $WRAPPER_PROPERTIES" >&2
+  exit 1
+fi
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+  WRAPPER_URL="$(grep '^wrapperUrl=' "$WRAPPER_PROPERTIES" | cut -d'=' -f2-)"
+  if [ -z "$WRAPPER_URL" ]; then
+    WRAPPER_URL="https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.3.4/maven-wrapper-3.3.4.jar"
+  fi
+
+  mkdir -p "$WRAPPER_DIR"
+  echo "Downloading Maven wrapper..."
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$WRAPPER_URL" -o "$WRAPPER_JAR"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -O "$WRAPPER_JAR" "$WRAPPER_URL"
+  else
+    echo "ERROR: Neither curl nor wget is available to download Maven wrapper." >&2
+    exit 1
+  fi
+fi
+
+if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  JAVA_EXE="$JAVA_HOME/bin/java"
+else
+  JAVA_EXE="java"
+fi
+
+if ! "$JAVA_EXE" -version >/dev/null 2>&1; then
+  echo "ERROR: Java was not found." >&2
+  echo "Install JDK 17+ and set JAVA_HOME or add java to PATH." >&2
+  exit 1
+fi
+
+exec "$JAVA_EXE" "-Dmaven.multiModuleProjectDirectory=$MVNW_PROJECTBASEDIR" -classpath "$WRAPPER_JAR" org.apache.maven.wrapper.MavenWrapperMain "$@"

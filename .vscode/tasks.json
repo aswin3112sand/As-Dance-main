@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AS Dance: Run Backend",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (Test-Path '${workspaceFolder}/As-Dance-main/backend/mvnw.cmd') { Set-Location '${workspaceFolder}/As-Dance-main/backend' } elseif (Test-Path '${workspaceFolder}/backend/mvnw.cmd') { Set-Location '${workspaceFolder}/backend' } else { throw 'backend/mvnw.cmd not found. Open the repository root folder.' }; ./mvnw.cmd spring-boot:run\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "AS Dance: Free Port 8085",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$listener = Get-NetTCPConnection -LocalPort 8085 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1; if ($null -ne $listener) { Stop-Process -Id $listener.OwningProcess -Force; Write-Host ('Stopped PID ' + $listener.OwningProcess) } else { Write-Host 'Port 8085 is already free' }\"",
+      "problemMatcher": []
+    }
+  ]
+}

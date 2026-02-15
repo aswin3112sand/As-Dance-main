@@ -2,6 +2,6 @@
 cd frontend
 npm run build:backend
 cd ../backend
-pkill -f "mvn spring-boot:run"
+pkill -f "mvnw spring-boot:run"
 sleep 2
-mvn spring-boot:run
+./mvnw spring-boot:run

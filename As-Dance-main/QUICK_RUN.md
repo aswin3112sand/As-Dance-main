@@ -3,7 +3,7 @@
 ## Prerequisites
 - Node.js 16+ installed
 - Java 17+ installed
-- Maven 3.8+ installed
+- Maven not required (repo includes Maven Wrapper)
 
 ## Option 1: One-Click Run (Recommended)
 
@@ -25,7 +25,7 @@ cd ..
 ```bash
 cd backend
 set SPRING_PROFILES_ACTIVE=dev
-mvn spring-boot:run
+mvnw.cmd spring-boot:run
 ```
 
 Then open: **http://localhost:8085**
@@ -45,8 +45,7 @@ taskkill /PID <PID> /F
 ```
 
 **Maven not found?**
-- Install Maven: https://maven.apache.org/download.cgi
-- Add to PATH environment variable
+- Use the built-in wrapper: `cd backend && mvnw.cmd spring-boot:run`
 
 **Node modules issue?**
 ```bash

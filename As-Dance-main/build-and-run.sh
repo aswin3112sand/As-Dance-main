@@ -25,7 +25,7 @@ echo ""
 # Step 2: Build Backend
 echo "[2/3] Building backend..."
 cd ../backend || exit
-mvn clean package -DskipTests
+./mvnw clean package -DskipTests
 if [ $? -ne 0 ]; then
     echo "ERROR: Backend build failed"
     exit 1
@@ -38,10 +38,10 @@ echo "[3/3] Starting backend (profile: $PROFILE)..."
 echo ""
 echo "========================================"
 echo "Application will be available at:"
-echo "  http://localhost:8080"
+echo "  http://localhost:8085"
 echo ""
 echo "API Health Check:"
-echo "  http://localhost:8080/api/health"
+echo "  http://localhost:8085/api/health"
 echo "========================================"
 echo ""
 
@@ -50,4 +50,4 @@ export RAZORPAY_KEY_ID="rzp_test_S9x8v58typ8PLI"
 export RAZORPAY_KEY_SECRET="K8IYt5e2vDitzVNr3TEbN2HH"
 export APP_PAYMENT_MOCK="false"
 
-mvn spring-boot:run
+./mvnw spring-boot:run

@@ -1,5 +1,5 @@
 @echo off
 setlocal
 cd backend
-call mvn clean package -DskipTests
+call mvnw.cmd clean package -DskipTests
 endlocal

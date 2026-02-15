@@ -10,7 +10,7 @@ JAR_FILE="backend/target/as-dance-backend-1.0.0.jar"
 if [ ! -f "$JAR_FILE" ]; then
     echo "ERROR: JAR file not found at $JAR_FILE"
     echo "Please build the backend first:"
-    echo "  cd backend && mvn clean package"
+    echo "  cd backend && ./mvnw clean package"
     exit 1
 fi
 

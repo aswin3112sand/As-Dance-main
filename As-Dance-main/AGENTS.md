@@ -18,19 +18,19 @@ Repository layout
 
 Step-by-step: run locally (fast)
 1) `cd backend`
-2) `mvn spring-boot:run`
+2) `mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux)
 3) Open `http://localhost:8085`
 
 Step-by-step: update frontend
 1) `cd frontend`
 2) `npm install` (first time only)
 3) `npm run build:backend` (builds and syncs to backend static)
-4) Restart backend: `cd ../backend`, Ctrl+C, then `mvn spring-boot:run`
+4) Restart backend: `cd ../backend`, Ctrl+C, then `mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux)
 5) Hard refresh the browser
 
 Step-by-step: update backend
 1) `cd backend`
-2) `mvn spring-boot:run`
+2) `mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux)
 3) Restart after code changes (Ctrl+C, then rerun)
 
 Step-by-step: Docker (backend only)
@@ -55,6 +55,7 @@ Notes for agents
 - Frontend changes require rebuild; do not edit `backend/src/main/resources/static/` directly.
 - React Router SPA fallback is handled by `backend/src/main/java/com/asdance/web/SpaForwardController.java`.
 - No automated tests found. If adding tests, use `mvn test` for backend.
+- No automated tests found. If adding tests, use `mvnw.cmd test` (Windows) or `./mvnw test` (macOS/Linux) for backend.
 
 Optional scripts (Windows)
 - `run-full-stack.bat`, `build-and-run.bat`, `fast-rebuild.bat`, `run-backend-only.bat`.

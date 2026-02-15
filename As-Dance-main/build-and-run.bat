@@ -35,9 +35,9 @@ echo.
 REM Step 2: Build Backend
 echo [2/3] Building backend...
 cd ..\backend
-call mvn clean package -DskipTests
+call mvnw.cmd clean package -DskipTests
 if errorlevel 1 (
-    echo ERROR: mvn package failed
+    echo ERROR: backend package failed
     exit /b 1
 )
 
@@ -49,13 +49,13 @@ echo [3/3] Starting backend (profile: %PROFILE%)...
 echo.
 echo ========================================
 echo Application will be available at:
-echo   http://localhost:8080
+echo   http://localhost:8085
 echo.
 echo API Health Check:
-echo   http://localhost:8080/api/health
+echo   http://localhost:8085/api/health
 echo.
 echo H2 Console (dev only):
-echo   http://localhost:8080/h2-console
+echo   http://localhost:8085/h2-console
 echo ========================================
 echo.
 
@@ -63,6 +63,6 @@ set SPRING_PROFILES_ACTIVE=%PROFILE%
 set RAZORPAY_KEY_ID=rzp_test_S9x8v58typ8PLI
 set RAZORPAY_KEY_SECRET=K8IYt5e2vDitzVNr3TEbN2HH
 set APP_PAYMENT_MOCK=false
-call mvn spring-boot:run
+call mvnw.cmd spring-boot:run
 
 endlocal

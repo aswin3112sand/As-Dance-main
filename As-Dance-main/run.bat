@@ -10,4 +10,4 @@ echo Starting Spring Boot...
 echo.
 cd backend
 set SPRING_PROFILES_ACTIVE=dev
-mvn spring-boot:run
+call mvnw.cmd spring-boot:run
